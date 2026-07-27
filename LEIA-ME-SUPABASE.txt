@@ -1,0 +1,59 @@
+RANKING ONLINE COM SUPABASE
+============================
+
+ARQUIVOS DO PROJETO
+-------------------
+index.html
+questions.js
+vercel.json
+supabase-config.js
+supabase-ranking.sql
+
+PASSO 1 — CRIAR O PROJETO
+-------------------------
+1. Entre no Supabase e crie um projeto.
+2. Espere o banco terminar de iniciar.
+
+PASSO 2 — CRIAR A TABELA
+------------------------
+1. Abra SQL Editor no painel do Supabase.
+2. Crie uma nova consulta.
+3. Abra o arquivo supabase-ranking.sql.
+4. Copie todo o conteúdo, cole no SQL Editor e clique em Run.
+
+PASSO 3 — COPIAR AS CHAVES
+--------------------------
+1. No Supabase, abra as configurações/API do projeto.
+2. Copie:
+   - Project URL
+   - Publishable key
+3. Abra supabase-config.js.
+4. Substitua:
+   COLE_AQUI_A_PROJECT_URL
+   COLE_AQUI_A_PUBLISHABLE_KEY
+
+Nunca coloque a chave service_role no site.
+
+PASSO 4 — PUBLICAR
+------------------
+Envie estes arquivos para o mesmo projeto na Vercel:
+- index.html
+- questions.js
+- vercel.json
+- supabase-config.js
+
+O arquivo supabase-ranking.sql não precisa ficar publicado.
+Ele é usado somente uma vez no SQL Editor do Supabase.
+
+COMO FUNCIONA
+-------------
+- O progresso continua salvo no navegador do jogador.
+- O resultado final é enviado ao Supabase.
+- O ranking online mostra jogadores de outros celulares e computadores.
+- Se a internet ou o Supabase falhar, o jogo exibe o ranking local como reserva.
+
+OBSERVAÇÃO DE SEGURANÇA
+-----------------------
+Como o jogo roda inteiramente no navegador e não exige login, uma pessoa com
+conhecimento técnico ainda pode tentar enviar resultados falsos. Para competição
+oficial com prêmios, a pontuação deve ser validada em um servidor.
