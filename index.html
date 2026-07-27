@@ -373,6 +373,8 @@ body{
 </div>
 </div></div>
 
+<script src="./questions.js?v=300-2"></script>
+
 <script>
 (()=>{'use strict';
 
@@ -434,7 +436,25 @@ const maps=[
     {subject:'Português • 8º ano',q:'Na frase “Os alunos estudam diariamente”, qual palavra é o verbo?',a:['Alunos','Estudam','Diariamente'],ok:1}
   ]
 }
+
 ];
+
+function sortearPerguntasDoJogo(){
+  if(typeof window.proximasQuestoes!=='function'){
+    console.error('questions.js não foi carregado. Mantendo as perguntas padrão.');
+    return false;
+  }
+
+  const sorteadas=window.proximasQuestoes(maps.length*3);
+
+  maps.forEach((mapa,index)=>{
+    const inicio=index*3;
+    mapa.questions=sorteadas.slice(inicio,inicio+3);
+  });
+
+  console.log('Perguntas aleatórias carregadas:',sorteadas.length);
+  return true;
+}
 
 const keys={};
 const mobileAxis={x:0,y:0};
@@ -785,6 +805,7 @@ async function start(){
   qOpen=false;
   startAt=0;
   remaining=180000;
+  sortearPerguntasDoJogo();
   mapReset();
 
   E.start.classList.add('hidden');
